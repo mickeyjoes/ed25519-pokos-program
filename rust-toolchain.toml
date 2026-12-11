@@ -1,0 +1,4 @@
+[toolchain]
+# `cargo build-sbf` uses its own Solana toolchain and ignores this.
+channel = "1.98.1"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,33 @@
+[workspace]
+members = ["interface"]
+resolver = "2"
+
+[workspace.package]
+authors = ["Anza Maintainers <maintainers@anza.xyz>"]
+repository = "https://github.com/anza-xyz/ed25519-pokos-program"
+homepage = "https://anza.xyz/"
+license = "Apache-2.0"
+edition = "2024"
+version = "0.1.0"
+
+[workspace.metadata.spellcheck]
+config = "scripts/spellcheck.toml"
+
+[workspace.lints.rust]
+warnings = "deny"
+
+[workspace.lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))', 'cfg(target_arch, values("bpf"))']
+
+[workspace.dependencies]
+# Workspace crates
+solana-ed25519-pokos-interface = { path = "interface", version = "0.1.0", default-features = false }
+
+bytemuck = "1.25.0"
+bytemuck_derive = "1.10.2"
+solana-address = "2"
+solana-instruction = "4"
+
+[profile.release]
+lto = "thin"
