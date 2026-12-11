@@ -93,6 +93,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "solana-ed25519-pokos-program"
+version = "0.1.0"
+
+[[package]]
+name = "solana-ed25519-pokos-verifier"
+version = "0.1.0"
+
+[[package]]
 name = "solana-instruction"
 version = "4.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

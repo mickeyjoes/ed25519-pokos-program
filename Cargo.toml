@@ -1,5 +1,5 @@
 [workspace]
-members = ["interface"]
+members = ["interface", "program", "verifier"]
 resolver = "2"
 
 [workspace.package]

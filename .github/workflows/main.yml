@@ -7,8 +7,8 @@ on:
     branches: [main]
 
 env:
-  SBPF_PROGRAM_PACKAGES: "[]"
-  RUST_PACKAGES: "['interface']"
+  SBPF_PROGRAM_PACKAGES: "['program']"
+  RUST_PACKAGES: "['interface', 'verifier', 'program']"
   NO_STD_ALLOC_PACKAGES: "['interface']"
 
 jobs:
