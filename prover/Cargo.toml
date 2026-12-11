@@ -1,28 +1,33 @@
 [package]
 name = "ed25519-pokos"
-version = "0.1.0"
-edition = "2024"
+description = "Prover and verifier of the post-quantum proof of knowledge of an Ed25519 seed (POKOS)"
+publish = false
+version = { workspace = true }
+edition = { workspace = true }
 authors = { workspace = true }
 repository = { workspace = true }
 homepage = { workspace = true }
 license = { workspace = true }
 
 [dependencies]
-num-bigint.workspace = true
-solana-ed25519.workspace = true
-p3-air = "=0.9.0-rc.2"
-p3-challenger = "=0.9.0-rc.2"
-p3-commit = "=0.9.0-rc.2"
-p3-dft = { version = "=0.9.0-rc.2", features = ["parallel"] }
-p3-field = "=0.9.0-rc.2"
-p3-fri = "=0.9.0-rc.2"
-p3-keccak = "=0.9.0-rc.2"
-p3-koala-bear = "=0.9.0-rc.2"
-p3-matrix = "=0.9.0-rc.2"
-p3-merkle-tree = "=0.9.0-rc.2"
-p3-symmetric = "=0.9.0-rc.2"
-p3-uni-stark = { version = "=0.9.0-rc.2", features = ["parallel"] }
-rand.workspace = true
+num-bigint = { workspace = true }
+p3-air = { workspace = true }
+p3-challenger = { workspace = true }
+p3-commit = { workspace = true }
+p3-dft = { workspace = true, features = ["parallel"] }
+p3-field = { workspace = true }
+p3-fri = { workspace = true }
+p3-keccak = { workspace = true }
+p3-koala-bear = { workspace = true }
+p3-matrix = { workspace = true }
+p3-merkle-tree = { workspace = true }
+p3-symmetric = { workspace = true }
+p3-uni-stark = { workspace = true, features = ["parallel"] }
+rand = { workspace = true }
 sha2 = { workspace = true, features = ["zeroize"] }
-wincode.workspace = true
-zeroize.workspace = true
+solana-ed25519 = { workspace = true }
+wincode = { workspace = true, features = ["std"] }
+zeroize = { workspace = true }
+
+[lints]
+workspace = true
