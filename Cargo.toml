@@ -1,0 +1,56 @@
+[workspace]
+members = ["interface", "program", "prover", "verifier"]
+resolver = "2"
+
+[workspace.package]
+authors = ["Anza Maintainers <maintainers@anza.xyz>"]
+repository = "https://github.com/anza-xyz/ed25519-pokos-program"
+homepage = "https://anza.xyz/"
+license = "Apache-2.0"
+edition = "2024"
+version = "0.1.0"
+
+[workspace.metadata.spellcheck]
+config = "scripts/spellcheck.toml"
+
+[workspace.lints.rust]
+warnings = "deny"
+
+[workspace.lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))', 'cfg(target_arch, values("bpf"))']
+
+[workspace.dependencies]
+# Workspace crates
+solana-ed25519-pokos-interface = { path = "interface", version = "0.1.0", default-features = false }
+
+# Prover
+num-bigint = "0.5"
+rand = "0.10.2"
+sha2 = { version = "0.11.0", default-features = false }
+solana-ed25519 = "0.3.0"
+wincode = { version = "0.6.3", default-features = false, features = ["alloc", "derive"] }
+zeroize = { version = "1", default-features = false }
+
+# Plonky3, pinned to the version the prover uses.
+p3-air = { version = "=0.9.0-rc.2", default-features = false }
+p3-challenger = { version = "=0.9.0-rc.2", default-features = false }
+p3-commit = { version = "=0.9.0-rc.2", default-features = false }
+p3-dft = { version = "=0.9.0-rc.2", default-features = false }
+p3-field = { version = "=0.9.0-rc.2", default-features = false }
+p3-fri = { version = "=0.9.0-rc.2", default-features = false }
+p3-keccak = { version = "=0.9.0-rc.2", default-features = false }
+p3-koala-bear = { version = "=0.9.0-rc.2", default-features = false }
+p3-matrix = { version = "=0.9.0-rc.2", default-features = false }
+p3-merkle-tree = { version = "=0.9.0-rc.2", default-features = false }
+p3-symmetric = { version = "=0.9.0-rc.2", default-features = false }
+p3-uni-stark = { version = "=0.9.0-rc.2", default-features = false }
+
+# Interface
+bytemuck = "1.25.0"
+bytemuck_derive = "1.10.2"
+solana-address = "2"
+solana-instruction = "4"
+
+[profile.release]
+lto = "thin"
