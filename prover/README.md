@@ -1,6 +1,6 @@
 # Ed25519 Proof of Knowledge of Seed (POKOS)
 
-This crate is an experimental implementation testing (post-quantum) Proof of Knowledge (PoK) on an Ed25519 seed (see https://eprint.iacr.org/2025/1368). It constructs a zero-knowledge proof that a prover knows a seed from which an Ed25519 public key derives—without revealing the seed or the secret key.
+This crate implements (post-quantum) Proof of Knowledge (PoK) on an Ed25519 seed (see https://eprint.iacr.org/2025/1368). It constructs a zero-knowledge proof that a prover knows a seed from which an Ed25519 public key derives—without revealing the seed or the secret key.
 
 This mechanism is useful for seamless blockchain migration, specifically on networks like Solana that natively rely on Ed25519 for account authentication. Because accounts are intrinsically tied to these public keys, a traditional transition to post-quantum signatures would require users to transfer assets and state to entirely new addresses. However, because EdDSA keys are deterministically derived from a seed (per RFC 8032), that seed can act as a reusable witness in a Post-Quantum Non-Interactive Zero-Knowledge (PQ-NIZK) proof. This allows a user to authorize a new quantum-safe key under their original on-chain identity, protecting dormant accounts and avoiding the friction of a network-wide asset migration even if the legacy public key has already been exposed.
 
@@ -209,4 +209,4 @@ base-point table and the multiplication constraints, and takes about 75 ms.
   "Secret handling").
 - The proof settings (`ProofSettings`) are fixed by the crate.  A proof does
   not carry them, and one made under other settings does not verify.
-- The construction is experimental and unaudited.
+- The construction is unaudited.
