@@ -254,10 +254,13 @@ mod tests {
         );
     }
 
-    /// Guard the serialized proof's openings against a whole private value appearing
-    /// as consecutive 16-bit limbs. This bounded regression is not a ZK proof.
+    /// Detect complete raw private values appearing as consecutive 16-bit limbs
+    /// in the inspected serialized proof openings. OOD and FRI openings contain
+    /// polynomial evaluations, not raw trace rows, so these scanners can pass
+    /// even with a non-hiding configuration. This regression detects direct raw
+    /// disclosure, not whether cryptographic hiding works.
     #[test]
-    fn serialized_proof_openings_hide_private_values() {
+    fn serialized_proof_openings_omit_raw_private_limbs() {
         use crate::stark::TRACE_COLS;
         use crate::stark::config::{Challenge, Val};
         use p3_field::BasedVectorSpace;
