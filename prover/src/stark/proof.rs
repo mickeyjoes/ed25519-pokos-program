@@ -255,7 +255,7 @@ mod tests {
     }
 
     /// Detect complete raw private values appearing as consecutive 16-bit limbs
-    /// in the inspected serialized proof openings. OOD and FRI openings contain
+    /// in the inspected serialized proof openings. Out-of-domain and FRI openings contain
     /// polynomial evaluations, not raw trace rows, so these scanners can pass
     /// even with a non-hiding configuration. This regression detects direct raw
     /// disclosure, not whether cryptographic hiding works.
